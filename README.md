@@ -7,7 +7,7 @@ An HTTP service with the eight tools from [ASSIGNMENT.md](ASSIGNMENT.md). Built 
 ```bash
 npm install
 npm start          # http://localhost:3000   (PORT=8080 npm start to change)
-npm test           # 394 tests: unit, integration, security, end-to-end
+npm test           # 397 tests: unit, integration, security, end-to-end
 ```
 
 Requires Node 20+. Example call:
@@ -48,7 +48,7 @@ The files in `data/` are never written. The only write is a line appended to `ac
 - **Rescheduling rules**, taken from the current FAQs: the session and the new time must both be at least 12 hours from now; at most 3 reschedules per student per calendar month, counted from the log (F017). No sessions from 30 Dec to 3 Jan, including a session that would run into 30 Dec (F016). No overlap with the student's other sessions or the mentor's bookings. Past, cancelled and completed sessions can't be moved. A time without an offset is read as IST (`meta.json` timezone).
 - **"Now"** is always `meta.json`'s value. The system clock is never used.
 - Unknown argument names are rejected, not ignored, so a typo like `studentId` can't silently fall back to a default.
-- FAQ search is keyword matching with stemming and a short synonym list. It has a relevance floor, so an unrelated question returns `results: []` instead of a nearest guess. `list_students` and `get_progress` also return an empty list when nothing matches.
+- FAQ search is keyword matching with stemming and a short synonym list. It has a relevance floor (a minimum score, and at least a third of the query's meaningful words must match), so an unrelated or injection-style question returns `results: []` instead of a nearest guess. `list_students` and `get_progress` also return an empty list when nothing matches.
 - The contract has no code for internal errors, so a server bug returns HTTP 500 with `invalid_request` and a generic message.
 - ST013 (`paused`) and S068 (3 Jan, inside the winter break) are returned as recorded. Nothing in the data says to treat them differently.
 

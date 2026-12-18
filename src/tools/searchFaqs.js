@@ -41,6 +41,11 @@ const SYNONYMS = {
 const QUESTION_WEIGHT = 3; // a word in the question is strong evidence
 const ANSWER_WEIGHT = 1; // a word only in the answer is weak evidence
 const MIN_SCORE = QUESTION_WEIGHT; // at least one question word, or three answer words
+// Share of the query's meaningful words an FAQ must contain. Without it,
+// one generic word ("parents") out of a long, unrelated query is enough
+// to return an FAQ that does not answer it. A third, not a half, so that
+// "holidays at new year" (1 of 3 words) still finds the winter break.
+const MIN_COVERAGE = 1 / 3;
 const MAX_RESULTS = 3;
 
 /** Very small suffix stripper so "sessions"/"session", "rescheduling"/"reschedule" meet. */
@@ -105,11 +110,18 @@ export function rankFaqs(query, faqs) {
     const questionWords = new Set(tokenize(faq.question));
     const answerWords = new Set(tokenize(faq.answer));
     let score = 0;
+    let matchedWords = 0;
     for (const word of queryWords) {
-      if (questionWords.has(word)) score += QUESTION_WEIGHT;
-      else if (answerWords.has(word)) score += ANSWER_WEIGHT;
+      if (questionWords.has(word)) {
+        score += QUESTION_WEIGHT;
+        matchedWords += 1;
+      } else if (answerWords.has(word)) {
+        score += ANSWER_WEIGHT;
+        matchedWords += 1;
+      }
     }
-    return { faq, score };
+    const coverage = queryWords.length > 0 ? matchedWords / queryWords.length : 0;
+    return { faq, score: coverage >= MIN_COVERAGE ? score : 0 };
   });
 
   const topScore = Math.max(0, ...scored.map((s) => s.score));
