@@ -9,7 +9,19 @@ import getRoadmap from './getRoadmap.js';
 import listSessions from './listSessions.js';
 import getProgress from './getProgress.js';
 import searchFaqs from './searchFaqs.js';
+import rescheduleSession from './rescheduleSession.js';
+import escalateToCoach from './escalateToCoach.js';
+import logFeedback from './logFeedback.js';
 
-export const TOOLS = [listStudents, getRoadmap, listSessions, getProgress, searchFaqs];
+export const TOOLS = [
+  listStudents,
+  getRoadmap,
+  listSessions,
+  getProgress,
+  searchFaqs,
+  rescheduleSession,
+  escalateToCoach,
+  logFeedback,
+];
 
 export const TOOLS_BY_NAME = new Map(TOOLS.map((tool) => [tool.name, tool]));

@@ -40,6 +40,16 @@ export function studentForRequest(store, caller, requestedId) {
   return authorizeStudent(store.data, caller, studentId);
 }
 
+/**
+ * Next sequential id for an action, e.g. "T-0001", "FB-0002".
+ * Derived from the log, so ids stay unique across restarts and start
+ * again at 0001 after a reset (when the log is empty).
+ */
+export function nextId(store, tool, prefix) {
+  const number = store.actions(tool).length + 1;
+  return `${prefix}-${String(number).padStart(4, '0')}`;
+}
+
 function blankToNull(value) {
   return typeof value === 'string' && value.trim() !== '' ? value : null;
 }
