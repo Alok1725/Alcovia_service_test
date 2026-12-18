@@ -1,0 +1,4 @@
+node_modules/
+coverage/
+# Runtime state: the action log is created by the running service.
+actions_log.jsonl
