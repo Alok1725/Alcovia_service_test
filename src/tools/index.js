@@ -8,7 +8,8 @@ import listStudents from './listStudents.js';
 import getRoadmap from './getRoadmap.js';
 import listSessions from './listSessions.js';
 import getProgress from './getProgress.js';
+import searchFaqs from './searchFaqs.js';
 
-export const TOOLS = [listStudents, getRoadmap, listSessions, getProgress];
+export const TOOLS = [listStudents, getRoadmap, listSessions, getProgress, searchFaqs];
 
 export const TOOLS_BY_NAME = new Map(TOOLS.map((tool) => [tool.name, tool]));
