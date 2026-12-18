@@ -42,8 +42,8 @@ export function createApp({ dataDir, logPath }) {
     sendError(res, 'not_found', `No endpoint ${req.method} ${req.path}. Use GET /tools, POST /tools/<name> or POST /reset.`);
   });
 
-  // Express recognises an error handler by its four parameters.
-  // eslint-disable-next-line no-unused-vars
+  // Express recognises an error handler by its four parameters, so
+  // `next` must stay in the signature even though it is unused.
   app.use((err, req, res, next) => {
     if (err instanceof ToolError) {
       return sendError(res, err.code, err.message);
@@ -51,8 +51,10 @@ export function createApp({ dataDir, logPath }) {
     if (err.type === 'entity.parse.failed') {
       return sendError(res, 'invalid_request', 'The request body is not valid JSON.');
     }
-    if (err.type === 'entity.too.large') {
-      return sendError(res, 'invalid_request', 'The request body is too large.');
+    // Other body-parser rejections (too large, bad charset) are the
+    // client's fault, not ours.
+    if (err.status >= 400 && err.status < 500) {
+      return sendError(res, 'invalid_request', `The request body could not be read (${err.type || 'bad request'}).`);
     }
     // A bug, not a refusal. Log it for us; tell the caller nothing internal.
     // The contract has no "internal" code, so we use the closest one with

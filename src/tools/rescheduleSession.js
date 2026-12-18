@@ -31,7 +31,8 @@ function overlaps(startA, endA, startB, endB) {
 
 /**
  * Throws invalid_request if moving `session` to `newStartMs` breaks a rule.
- * Exported for unit tests; the tool calls it after authorisation.
+ * Exported so the boundaries can be unit-tested; the tool calls it only
+ * after authorisation, so its messages may describe the session.
  */
 export function checkRescheduleRules({ session, newStartMs, store }) {
   const { nowMs, timeZone } = store;
